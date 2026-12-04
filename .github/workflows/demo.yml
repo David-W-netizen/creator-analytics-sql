@@ -1,0 +1,18 @@
+name: demo
+
+# Builds the database in SQLite and runs all 20 queries on every push.
+on:
+  push:
+  pull_request:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/run_sqlite_demo.py
+      - name: Fail if any query errored
+        run: "! grep -q 'SQLite error' results/query_results.md"
